@@ -1,0 +1,7 @@
+1. Install Ollama 
+2. Run these 2 cammands to downlode Embedding model and Language model: 
+    Embedding model: ollama pull hf.co/CompendiumLabs/bge-base-en-v1.5-gguf:F32 - https://huggingface.co/CompendiumLabs/bge-base-en-v1.5-gguf
+    Language model: ollama pull llama3.1:8b
+
+3a. Run Single_file_run.py (just to work with single file)
+3b. Run multiple_files_run.py (can work with multiple files)
