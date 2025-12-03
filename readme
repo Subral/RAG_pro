@@ -1,0 +1,167 @@
+# 🧠 Offline RAG System (Multi-Document Semantic Search)
+
+A fully offline Retrieval-Augmented Generation (RAG) engine built using **FAISS**, **SQLite**, and **Ollama LLMs**.
+This system enables fast semantic search and Q&A across multiple documents, including PDFs, DOCX, TXT, CSV, and Markdown — while ensuring **100% data privacy**.
+
+---
+
+## 🚀 Features
+
+| Feature                     | Description                                         |
+| --------------------------- | --------------------------------------------------- |
+| 🔐 Fully Offline            | No cloud services — safe for confidential data      |
+| 📚 Multi-Document Support   | PDF, DOCX, TXT, CSV, MD                             |
+| ⚡ Fast Retrieval           | FAISS HNSW Flat index (vector similarity search)    |
+| 🧩 Smart Chunking           | Breaks documents into context-ready segments        |
+| 💾 Persistent Storage       | SQLite stores chunks, FAISS stores embeddings       |
+| 🧠 Local LLM Chat           | Uses Ollama models like `llama3.1:8b`               |
+| 🌍 Scalable                 | Can index **GB-scale document repositories**        |
+| 🔍 Cross-File Search        | Query instantly looks through **all indexed files** |
+| 🔑 Encrypted PDFs Supported | With password authentication                        |
+| 🛠️ Modular                  | Easy to replace embeddings / LLMs                   |
+| 📊 Similarity Scoring       | Shows retrieved results with confidence scores      |
+
+Ideal for **enterprise environments** such as finance, legal, medical, and research where information **cannot** leave the device.
+
+---
+
+## 📁 Project Structure
+
+```
+project/
+│
+├─ model_files/            # Auto-generated FAISS indexes + chunk DBs
+├─ assets/                 # Your document source files
+│
+├─ single_file_run.py     # RAG on ONE document
+└─ multiple_files_run.py  # RAG across ALL documents
+```
+
+---
+
+## 🛠️ Requirements
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Make sure **Ollama** is installed & running:
+👉 [https://ollama.com/download](https://ollama.com/download)
+
+Pull models used in script:
+
+```bash
+ollama pull hf.co/CompendiumLabs/bge-base-en-v1.5-gguf:F32
+ollama pull llama3.1:8b
+```
+
+---
+
+## ▶️ Usage
+
+### 🔹 1️⃣ Single Document Mode
+
+Run:
+
+```bash
+python single_file_run.py
+```
+
+This will:
+
+- Build or load FAISS index for **one file**
+- Open a Chat terminal to ask questions about that single document
+
+---
+
+### 🔹 2️⃣ Multi-Document Mode
+
+Run:
+
+```bash
+python multiple_files_run.py
+```
+
+This will:
+
+- Index **all document paths listed** in the script (`PDF_FILES`)
+- Perform semantic retrieval across every document
+- Provide RAG-based answers with similarity-ranked context
+
+---
+
+## 📌 Configurable Options
+
+You can modify:
+
+| Variable              | Description                 |
+| --------------------- | --------------------------- |
+| `PDF_FILES`           | List of file paths to index |
+| `MAX_CHARS_PER_CHUNK` | Controls chunk size quality |
+| `EMBEDDING_MODEL`     | Any local embedding model   |
+| `LANGUAGE_MODEL`      | Any local LLM from Ollama   |
+| `EMBED_BATCH_SIZE`    | GPU/CPU memory optimization |
+
+---
+
+## 🧪 Example Query
+
+```
+Ask me a question (or 'exit'): What are RCM admin features?
+```
+
+Response includes:
+
+- Retrieved context chunks
+- Direct answer from the LLM
+- If no info — clearly states insufficient context
+
+---
+
+## 📦 Index Persistence
+
+After the first run:
+
+- Index + DB are saved automatically
+- Restarting will be **instant** (no rebuilding required)
+
+---
+
+## 🔒 Data Privacy
+
+✔ No external API calls
+✔ Everything runs **on-device**
+✔ Suitable for confidential enterprise documents
+
+---
+
+## 🏁 Roadmap (Optional Enhancements)
+
+- Web UI (FastAPI / Streamlit)
+- Multi-user knowledge base access
+- OCR support for scanned PDFs
+- Metadata filtering & document tagging
+
+---
+
+## 🙌 Author
+
+Developed by: **Subral**
+Role: AI/ML
+Tech: Python, FAISS, Ollama, Vector DBs, RAG
+
+---
+
+If you want — I can:
+
+✔ Create a **GitHub-ready** version of this repo with badges, visuals, features pages
+✔ Provide a **pricing strategy** if you're deploying this commercially
+✔ Add **Docker support** for easy enterprise installation
+✔ Build a **beautiful UI** dashboard for querying results
+
+Would you like me to generate:
+A) A project **Architecture Diagram**
+B) A **Tech Stack image** for your README
+C) A **Video Demo Script** for showcasing this system?
