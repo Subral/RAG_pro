@@ -1,31 +1,31 @@
-# 🧠 Offline RAG System (Multi-Document Semantic Search)
+#  Offline RAG System (Multi-Document Semantic Search)
 
 A fully offline Retrieval-Augmented Generation (RAG) engine built using **FAISS**, **SQLite**, and **Ollama LLMs**.
 This system enables fast semantic search and Q&A across multiple documents, including PDFs, DOCX, TXT, CSV, and Markdown — while ensuring **100% data privacy**.
 
 ---
 
-## 🚀 Features
+##  Features
 
 | Feature                     | Description                                         |
 | --------------------------- | --------------------------------------------------- |
-| 🔐 Fully Offline            | No cloud services — safe for confidential data      |
-| 📚 Multi-Document Support   | PDF, DOCX, TXT, CSV, MD                             |
-| ⚡ Fast Retrieval           | FAISS HNSW Flat index (vector similarity search)    |
-| 🧩 Smart Chunking           | Breaks documents into context-ready segments        |
-| 💾 Persistent Storage       | SQLite stores chunks, FAISS stores embeddings       |
-| 🧠 Local LLM Chat           | Uses Ollama models like `llama3.1:8b`               |
-| 🌍 Scalable                 | Can index **GB-scale document repositories**        |
-| 🔍 Cross-File Search        | Query instantly looks through **all indexed files** |
-| 🔑 Encrypted PDFs Supported | With password authentication                        |
-| 🛠️ Modular                  | Easy to replace embeddings / LLMs                   |
-| 📊 Similarity Scoring       | Shows retrieved results with confidence scores      |
+|  Fully Offline              | No cloud services — safe for confidential data      |
+|  Multi-Document Support     | PDF, DOCX, TXT, CSV, MD                             |
+|  Fast Retrieval             | FAISS HNSW Flat index (vector similarity search)    |
+|  Smart Chunking             | Breaks documents into context-ready segments        |
+|  Persistent Storage         | SQLite stores chunks, FAISS stores embeddings       |
+|  Local LLM Chat             | Uses Ollama models like `llama3.1:8b`               |
+|  Scalable                   | Can index **GB-scale document repositories**        |
+|  Cross-File Search          | Query instantly looks through **all indexed files** |
+|  Encrypted PDFs Supported   | With password authentication                        |
+|  Modular                    | Easy to replace embeddings / LLMs                   |
+|  Similarity Scoring         | Shows retrieved results with confidence scores      |
 
 Ideal for **enterprise environments** such as finance, legal, medical, and research where information **cannot** leave the device.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 project/
@@ -39,7 +39,7 @@ project/
 
 ---
 
-## 🛠️ Requirements
+## Requirements
 
 Install dependencies:
 
@@ -59,9 +59,9 @@ ollama pull llama3.1:8b
 
 ---
 
-## ▶️ Usage
+## Usage
 
-### 🔹 1️⃣ Single Document Mode
+###  Single Document Mode
 
 Run:
 
@@ -76,7 +76,7 @@ This will:
 
 ---
 
-### 🔹 2️⃣ Multi-Document Mode
+### Multi-Document Mode
 
 Run:
 
@@ -92,7 +92,7 @@ This will:
 
 ---
 
-## 📌 Configurable Options
+## Configurable Options
 
 You can modify:
 
@@ -106,7 +106,7 @@ You can modify:
 
 ---
 
-## 🧪 Example Query
+## Example Query
 
 ```
 Ask me a question (or 'exit'): What are RCM admin features?
@@ -120,7 +120,7 @@ Response includes:
 
 ---
 
-## 📦 Index Persistence
+## Index Persistence
 
 After the first run:
 
@@ -129,7 +129,7 @@ After the first run:
 
 ---
 
-## 🔒 Data Privacy
+## Data Privacy
 
 ✔ No external API calls
 ✔ Everything runs **on-device**
@@ -137,16 +137,7 @@ After the first run:
 
 ---
 
-## 🏁 Roadmap (Optional Enhancements)
-
-- Web UI (FastAPI / Streamlit)
-- Multi-user knowledge base access
-- OCR support for scanned PDFs
-- Metadata filtering & document tagging
-
----
-
-## 🙌 Author
+## Author
 
 Developed by: **Subral**
 Role: AI/ML
